@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emanuele Pio Barracchia – AI Programmer</title>
+<meta name="description" content="AI programmer working in video games. NPC behavior, pathfinding and decision systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15161a;--surface:#1f2025;--line:#33353d;--text:#ededf0;--muted:#9a9ca6;--accent:#ff8a3d;--accent2:#ffb066}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.7 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;line-height:1.1}
+a{color:var(--accent2)}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--accent);color:#15161a;padding:.5rem 1rem;z-index:20}
+
+/* header */
+.bar{position:sticky;top:0;z-index:10;background:rgba(21,22,26,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:3.8rem}
+.brand{text-decoration:none;color:var(--text);font:700 1.05rem "Space Grotesk"}
+.brand small{display:block;font:400 .78rem "IBM Plex Sans";color:var(--muted);margin-top:.1rem}
+.nav{display:flex;align-items:center;gap:1.6rem}
+.nav a,.dd>button{color:var(--muted);text-decoration:none;font:400 .95rem "IBM Plex Sans";background:none;border:0;cursor:pointer;padding:.4rem 0}
+.nav a:hover,.dd>button:hover{color:var(--text)}
+.nav .cta{color:#15161a;background:var(--accent);padding:.4rem 1rem;border-radius:999px;font-weight:500}
+.nav .cta:hover{color:#15161a}
+.dd{position:relative}
+.menu{display:none;position:absolute;right:0;top:100%;min-width:290px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem}
+.dd:hover .menu,.dd:focus-within .menu{display:block}
+.menu h4{font-size:.85rem;color:var(--accent);margin:.4rem .6rem}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);font:400 .95rem "IBM Plex Sans";padding:.4rem .6rem;border-radius:6px;cursor:pointer}
+.menu button:hover{background:var(--line)}
+
+/* hero */
+.hero{padding:5rem 0 3rem;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,5.6rem);font-weight:700;letter-spacing:-.03em}
+.hero .role{font-size:1.3rem;color:var(--accent2);margin-top:1rem}
+.hero .lead{color:var(--muted);margin-top:1rem;max-width:30rem}
+dl.facts{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;padding:.6rem 1.8rem;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,138,61,.16),transparent 60%),var(--surface)}
+dl.facts::before{content:"";position:absolute;left:0;top:1.2rem;bottom:1.2rem;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(var(--accent),var(--accent2))}
+.facts div{border-top:1px solid var(--line);padding:.85rem 0}
+.facts div:nth-child(-n+2){border-top:0}
+.facts div:last-child{grid-column:1/-1}
+.facts dt{font-size:.82rem;color:var(--muted)}
+.facts dd{margin:.1rem 0 0;font-weight:500}
+@media(max-width:480px){dl.facts{grid-template-columns:1fr}.facts div:nth-child(2){border-top:1px solid var(--line)}}
+
+/* works */
+.blk{padding:3.5rem 0}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card .thumb{flex:none}
+.card:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.thumb{position:relative;aspect-ratio:2/1;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;font:700 2.4rem "Space Grotesk";color:rgba(255,255,255,.5);overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;left:.8rem;top:.8rem;font:500 .78rem "IBM Plex Sans";font-style:normal;background:#15161a;color:var(--accent2);padding:.2rem .7rem;border-radius:999px}
+.card .t{padding:1rem 1.2rem 1.3rem}
+.card h3{font-size:1.25rem}
+.meta{color:var(--accent2);font-size:.9rem;margin-top:.35rem}
+.plat{color:var(--muted);font-size:.85rem;margin-top:.1rem}
+
+/* about + cv */
+.bio{max-width:42rem;font-size:1.12rem}.bio p+p{margin-top:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.tags span{font-size:.82rem;padding:.2rem .75rem;border:1px solid var(--accent2);border-radius:999px;color:var(--accent2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+h3.col{color:var(--accent);font-size:1.2rem;margin-bottom:1.4rem}
+.tl{list-style:none;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding-bottom:1.8rem}
+.tl li::before{content:"";position:absolute;left:calc(-1.4rem - 6px);top:.55rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl small{color:var(--muted)}.tl strong{display:block;font-weight:500}
+.tl p{color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:.2rem}
+
+/* footer */
+footer{padding:3rem 0 4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;margin-top:2rem}
+.links{display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.5rem;font-size:1rem}
+
+/* modal */
+dialog{margin:auto;width:min(680px,92vw);max-height:88vh;overflow:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(8,8,12,.78)}
+dialog[open]{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.dbody{padding:1.8rem}
+.dbody h3{font-size:1.8rem;margin:.1rem 0 .3rem}
+.dbody h4{color:var(--accent);margin:1.4rem 0 .3rem}
+.dbody .thumb{border-radius:0}
+.x{position:absolute;top:.8rem;right:.8rem;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:rgba(21,22,26,.85);color:var(--text);font-size:1.3rem;cursor:pointer;z-index:2}
+
+@media(max-width:860px){.hero,.cols{grid-template-columns:1fr}.hero{padding-top:3rem}.nav{gap:1rem}.menu{right:-3rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+main{position:relative}
+.fx{position:absolute;left:0;right:0;top:0;height:680px;pointer-events:none;opacity:.6;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.fx canvas{width:100%;height:100%;display:block}
+#top{position:relative;z-index:1}
+.hero>div:first-child{position:relative}
+.hero>div:first-child::before{content:"";position:absolute;inset:-3rem -4rem;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(21,22,26,.92),rgba(21,22,26,.75) 60%,transparent)}
+.res{padding-left:1.2rem}
+.res li{margin-top:.2rem}
+.kc li{margin-top:.55rem}
+.kc b{color:var(--accent2);font-weight:500}
+.sub{margin-top:.5rem}
+.sub span{display:block;position:relative;padding-left:.9rem;color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:.15rem}
+.sub span::before{content:"–";position:absolute;left:0}
+.rel{color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-top:.5rem}
+.sc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem}
+.sc b{display:block;font:700 1.5rem "Space Grotesk";color:var(--accent2);line-height:1.15}
+.sc.t b{font-size:1.02rem;padding:.3rem 0}
+.sc span{font-size:.8rem;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:.92rem}
+.chip svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thumb.poster{aspect-ratio:2/3}
+.dhead{display:flex;gap:1.4rem;align-items:flex-start;padding:1.8rem 1.8rem 0}
+.dhead img{width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none}
+.dhead+.dbody{padding-top:0}
+@media(max-width:520px){.dhead{flex-direction:column}.dhead img{width:55%}}
+.vid{position:relative;aspect-ratio:16/9;margin-top:.5rem;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vtop{margin:0;border:0;border-radius:0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top">Emanuele Pio Barracchia<small>AI Programmer</small></a>
+  <nav class="nav" aria-label="Main">
+    <div class="dd"><button type="button" aria-haspopup="true">Works ▾</button><div class="menu" id="menu"></div></div>
+    <a href="#about">About</a>
+    <a class="cta" href="cv.pdf">Resume</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="fx" aria-hidden="true"><canvas id="fx"></canvas></div>
+<div class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <h1>Emanuele Pio Barracchia</h1>
+      <p class="role">AI Programmer</p>
+      <p class="lead">
+        Passionate gamer and game developer specializing in AI and gameplay programming, eager to apply expertise to creating innovative and engaging gameplay experiences.
+        Highly collaborative and adaptable, with a proven ability to work effectively in multidisciplinary teams. Self‐motivated, hard‐working, and committed to continuous learning and skill development.
+       </p>
+    </div>
+    <dl class="facts" id="facts"></dl>
+  </section>
+
+  <section class="blk" id="pro"><h2>Professional works</h2><div class="grid" id="proGrid"></div></section>
+  <section class="blk" id="personal"><h2>Personal works</h2><div class="grid" id="personalGrid"></div></section>
+
+  <section class="blk" id="about">
+    <h2>About</h2>
+    <div class="bio">
+      <p>I'm an AI programmer in the games industry. I started out as a data scientist, which taught me to measure everything: if an AI behavior can't be seen and profiled, it isn't finished.</p>
+      <p>At Stormind Games I worked on Unreal Engine titles including A Quiet Place: The Road Ahead and Remothered: Red Nun's Legacy, and I hold a Ph.D. in Computer Science.</p>
+      <p>I work between design, engineering and tools, and I care about AI that designers can understand and tune.</p>
+      <div class="tags" id="skills"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="experience">
+    <h2>Experience and education</h2>
+    <div class="cols">
+      <div><h3 class="col">Career</h3><ul class="tl" id="career"></ul></div>
+      <div><h3 class="col">Education</h3><ul class="tl" id="edu"></ul>
+        <h3 class="col" style="margin-top:2.2rem">Certificates</h3><ul class="tl" id="certs"></ul></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="links">
+    <a href="cv.pdf">Resume</a>
+    <a href="https://linkedin.com/in/your-username">LinkedIn</a>
+    <a href="https://github.com/your-username">GitHub</a>
+    <a href="mailto:emanuelep.barracchia@gmail.com">emanuelep.barracchia@gmail.com</a>
+  </div>
+  <p>Game titles, trademarks and images belong to their respective owners and are shown here to document my work.</p>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dtitle"></dialog>
+
+<script>
+/* ============ EDIT ONLY THIS PART ============ */
+const FACTS = [
+  ["Role","AI Programmer"],
+  ["Base","Trani, Italy"],
+  ["Experience","5+ years"],
+  ["Shipped titles","2 AAs · 1 indie"],
+  ["Main engine","Unreal Engine 5"],
+  ["Languages","Italian (native) · English (fluent)"]
+];
+const SKILLS = ["Behavior Trees","StateTree","EQS","Utility AI","AI Perception","Navigation & Pathfinding","Unreal Engine 5","C++","Python","Deep Learning"];
+const CAREER = [
+  {date:"2023 – Present", role:"AI Programmer", where:"Stormind Games", text:"As an AI programmer, I contributed to the design and development of key enemy AI features, including custom pathfinding, a noise system, and reactive behaviors to player actions."},
+  {date:"2021 – 2023", role:"AI Software Engineer", where:"Niuma", text:"As part of the AI research team, I developed, trained, and deployed several machine learning models to address procurement challenges, including document recognition and information extraction."},
+  {date:"2021 – 2021", role:"Gameplay Programmer", where:"One‐O‐One Games", text:"As a member of the development team, I implemented key gameplay features and worked closely with designers, artists, and other departments to bring the project to life"}
+];
+const EDU = [
+  {date:"2017 – 2021", role:"Ph.D. in Computer Science and Mathematics", where:"University of Bari Aldo Moro", text:"Research title: Predictive tasks from static and dynamic information networks"},
+  {date:"2015 – 2017", role:"M.Sc. in Computer Science", where:"University of Bari Aldo Moro", text:"Thesis topic: Discovering unknown relationships between diseases and lncRNAs by means of clustering on heterogeneous networks"},
+  {date:"2012 – 2015", role:"B.Sc. in Computer Science", where:"University of Bari Aldo Moro", text:"Thesis topic: Prediction of correlations between ncRNAs and diseases through multi-type clustering"}
+];
+const CERTS = [
+  {date:"Mar 2019", role:"Deep Learning Specialization", where:"Coursera (DeepLearning.AI)",
+   items:["Neural Networks and Deep Learning","Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization","Structuring Machine Learning Projects","Convolutional Neural Networks","Sequence Models"],
+   link:"https://www.coursera.org/account/accomplishments/specialization/W39AU2T4KDUQ", linkText:"View certificate"}
+];
+/* type: "pro" or "personal".  status: optional badge on the card (e.g. "Currently in development").
+   image: optional path (e.g. "img/p1.jpg"); if empty a color block is shown.  awards: optional list (or one line) shown as "Awards & Nominations".
+   contributions: optional list shown as "Key Contributions"; each item is ["Title","Explanation"] or just a text. */
+const PROJECTS = [
+  {type:"pro", name:"Darkshaper: Caesar", year:"TBA", role:"AI Programmer", platforms:"PC (Steam Early Access)", status:"Currently in development", image:"img/darkshaper-caesar.jpg", colors:["#c2410c","#431407"],
+   release:"Coming soon to Early Access on Steam · Developer and publisher: Stormind Games",
+   short:"Action-stealth game set in a dark-fantasy Rome. You are Artemius, Caesar's supernatural assassin, hunting the city's untouchable targets. Control light and shadow (put out torches, darken passages, lure guards into the dark) to reach, isolate and eliminate each target across sandbox missions with multiple routes, in a world that reacts to what you do.",
+   awards:"", plats:["pc"], trailer:"CdHsic3kvp0", site:"https://store.steampowered.com/app/2532920/Darkshaper_Caesar/", siteLabel:"View on Steam",
+   tools:[], link:""},
+  {type:"pro", name:"Sker: The Bleeding Veil", year:"2027", role:"AI Programmer", platforms:"PC · PS5 · Xbox Series X|S", status:"Currently in development", image:"img/sker-the-bleeding-veil.jpg", colors:["#365314","#0f172a"],
+   release:"Planned release Spring 2027 · Developers: Stormind Games and Wales Interactive · Publisher: Wales Interactive",
+   short:"First-person, stealth-focused survival horror set in the Sker universe, in 1924. Gareth Morgan returns to the orphanage of his childhood to search for his younger sister Elin, and must slip past Sister Gwenllian and the Listeners, blind enemies that hunt by hearing. Sound is both the threat and the tool: you hold your breath, pick quiet routes, use noise as a distraction, and rely on harmonic tools such as tuning forks and a wind-up carillon to stun or mislead your pursuers.",
+   awards:"", plats:["pc","ps5","xbox"], trailer:"https://www.youtube.com/watch?v=qsXTvP1W1ic", site:"https://www.walesinteractive.com/skerthebleedingveil", siteLabel:"Official page on walesinteractive.com",
+   tools:[], link:""},
+  {type:"pro", name:"Remothered: Red Nun's Legacy", year:"2026", role:"Senior AI Programmer", platforms:"PC · PS5 · Xbox Series X|S · Switch 2", status:"", image:"img/remothered.jpg", colors:["#ffb066","#9a3412"],
+   release:"27 October 2026 (PC, PS5, Xbox Series X|S) · Switch 2: 3 December 2026 · Developer: Stormind Games · Publisher: Stormind Games (Soft Source in Asia)",
+   short:"Third-person survival horror that closes the story of the Red Nun. Susan travels to a decaying manor on the slopes of Mount Etna to find her kidnapped daughter, hunted by relentless stalkers. You hide, evade and fight back, and use hypnosis powers (retrocognition, mirror abilities and moth manipulation) to read memories, reveal hidden paths and bend the environment. A modern return to classic survival horror with an Italian neo-giallo twist.",
+   contributions:[
+    ["Unpredictable Behavior","Stalkers can surprise players by exhibiting unexpected behaviors that deviate from their standard gameplay patterns."],
+    ["Intelligent Player Search","Rather than simply chasing the player and stopping at their last known location, stalkers actively search the surrounding area, including potential hiding spots where the player may be concealed."],
+    ["Advanced Sound and Noise Management","Sounds and noises generated by both the player and stalkers are dynamically attenuated based on the actual distance between the sound emitter and the receiver."],
+    ["Utility-Based Combat System","Stalkers dynamically select their attacks based on a utility scoring system, prioritizing the highest-scoring action according to designer-defined rules and constraints."],
+    ["Flying AI Agents","Moths are independent flying AI agents that communicate with the Bride to help locate the player."],
+    ["Data-Driven Configuration","All AI systems are fully configurable by designers through Unreal Engine Data Assets, allowing parameters and behaviors to be tuned without modifying code."]
+   ],
+   awards:"",
+   scores:[["76","Metacritic · PC"],["73","Metacritic · PS5"],["76","Metacritic · Xbox Series X"],["Very Positive","Steam"]],
+   trailer:"npCgE3YjmEk", steamId:"3335310", site:"https://stormindgames.com/game/remothered-red-nuns-legacy/", scoresDate:"December 2026", plats:["pc","ps5","xbox","switch"],
+   tools:["Unreal Engine 5","C++"], link:""},
+  {type:"pro", name:"A Quiet Place: The Road Ahead", year:"2024", role:"AI Programmer", platforms:"PC · PS5 · Xbox Series X|S", status:"", image:"img/a-quiet-place.jpg", colors:["#ff8a3d","#7c2d12"],
+   release:"17 October 2024 · Developer: Stormind Games · Publisher: Saber Interactive",
+   short:"Single-player horror adventure set in the world of the A Quiet Place films. You play a young woman surviving the aftermath of the invasion while facing family conflict and her own fears. The creatures hunt by sound, so staying silent is how you survive; an optional microphone mode even lets them react to the noise you really make.",
+   contributions:[
+    ["Custom Pathfinding","Extended Unreal Engine's navigation system with custom path following, dynamic route selection and runtime path cost evaluation (NavMesh, EQS, NavLink)."],
+    ["Traversal and Environment Interaction","AI navigation and pathfinding extended to support environmental interactions, including door opening, breakable walls and obstacle jumping."],
+    ["Sound-Based Player Detection","Creatures detect the player through an audio perception system that evaluates the loudness and duration of sounds generated by player actions."],
+    ["Environmental Sound Awareness","Creatures account for ambient noise levels when detecting the player, allowing environmental sounds to mask player-generated noise and influence stealth opportunities."],
+    ["Dynamic Hunting Behavior","Creatures employ different hunting strategies and special detection abilities to locate the player, adapting their behavior to changing gameplay situations."],
+    ["Scripted AI Encounters","Timeline-driven AI behaviors designed to deliver synchronized and engaging encounters within specific gameplay sequences."],
+    ["Data-Driven Configuration","All AI systems are fully configurable by designers through Unreal Engine Data Assets, allowing parameters and behaviors to be tuned without modifying code."]
+   ],
+   awards:["Winner, Best Italian Game · Italian Video Game Awards 2025","Nominated, Best Horror Game of 2024 · IGN Awards 2024","Nominated and featured in the awards showcase · The Horror Game Awards 2024"],
+   scores:[["66","Metacritic · PC"],["67","Metacritic · PS5"],["72","Metacritic · Xbox Series X"],["Mostly Positive","Steam"]],
+   trailer:"mU9vH51zJoA", steamId:"2233120", site:"https://stormindgames.com/game/a-quiet-place-the-road-ahead/", scoresDate:"December 2026", plats:["pc","ps5","xbox"],
+   tools:["Unreal Engine 5","C++","Behavior Trees","StateTree","EQS","AI Perception"], link:""},
+  {type:"pro", name:"The Rude Awakening", year:"2021", role:"Gameplay Programmer", platforms:"Android · iOS", status:"", image:"img/the-rude-awakening.jpg", colors:["#9a3412","#1c1917"],
+   release:"Developer: One-O-One Games · Co-funded by the European Union MEDIA Programme",
+   short:"Single-player narrative game of 4-5 hours that tells the First World War from a new angle: the psychological pressure inside the forts, the transformation of factories and daily life near the front, and the hospitals overwhelmed by the Spanish flu. It combines a light, hand-drawn style with real stories and historical material from museums in four countries.",
+   contributions:[
+    ["Multiple Minigame Types","Implemented multiple minigame mechanics, including memory-based, time-based, reaction-based and rhythm-based challenges."],
+    ["Audio-Driven Rhythm Minigames","Developed a system that generates rhythm minigame sequences based on markers embedded in audio tracks. These markers are processed and translated into their corresponding on-screen visual elements."],
+    ["Multiple NPCs Optimization","Optimized NPC systems to support multiple simultaneously active characters while maintaining game performance."],
+    ["Designer-Friendly Systems","Designed gameplay systems with easily configurable parameters, enabling designers to quickly tune and iterate on gameplay mechanics without requiring code changes."]
+   ],
+   awards:["Nominated, Best Italian Game · Italian Video Game Awards 2023","Finalist, Best Storytelling · Pocket Gamer Mobile Games Awards 2023","Finalist, Best Applied Game · Rome VideoGame Lab 2022"],
+   plats:["android","ios"], trailer:"https://vimeo.com/605821151", site:"https://www.oneoonegames.com/games/the-rude-awakening", siteLabel:"Official page on One-O-One Games",
+   tools:["Unity","C#"], link:""},
+  /* PERSONAL WORKS (temporarily disabled: remove this comment to show them again)
+  {type:"personal", name:"Project Three", year:"2025", role:"Solo Developer", platforms:"PC", status:"Currently in development", image:"", colors:["#ff6a3d","#7c2d12"],
+   short:"Reinforcement learning prototype",
+   contributions:[["Reinforcement Learning","Training agents to play the game, using Python and ML-Agents on parallel environments."]],
+   awards:"", tools:["Python","ML-Agents","PyTorch"], link:""},
+  {type:"personal", name:"Project Four", year:"2021", role:"Solo Developer", platforms:"PC", status:"", image:"", colors:["#f59e0b","#9a3412"],
+   short:"Procedural dungeon generator",
+   contributions:[["Procedural Generation","Wave Function Collapse in C#, with a simple Unity tool to preview and tweak the output."]],
+   awards:"", tools:["Unity","C#","Procedural Generation"], link:""}
+  */
+];
+/* ============ END OF EDITABLE PART ============ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("facts").innerHTML = FACTS.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+$("skills").innerHTML = SKILLS.map(t => `<span>${esc(t)}</span>`).join("");
+const tl = (id, items) => $(id).innerHTML = items.map(i =>
+  `<li><small>${esc(i.date)}</small><strong>${esc(i.role)}, ${esc(i.where)}</strong>${i.text ? `<p>${esc(i.text)}</p>` : ""}${i.items ? `<div class="sub">${i.items.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}${i.link ? `<p><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.linkText || "View")} ↗</a></p>` : ""}</li>`).join("");
+tl("career", CAREER); tl("edu", EDU); tl("certs", CERTS);
+
+const thumb = p => `<div class="thumb" style="--c1:${p.colors[0]};--c2:${p.colors[1]}"><span>${esc(p.name[0])}</span>${p.image ? `<img src="${esc(p.image)}" alt="" onerror="this.remove()">` : ""}${p.status ? `<em class="pill">${esc(p.status)}</em>` : ""}</div>`;
+const card = (p, i) => `<button class="card" data-i="${i}">${thumb(p)}<div class="t"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.year)} · ${esc(p.role)}</p>${p.platforms ? `<p class="plat">${esc(p.platforms)}</p>` : ""}</div></button>`;
+
+[["pro","pro"],["personal","personal"]].forEach(([type,id]) => {
+  const items = PROJECTS.map((p,i) => p.type === type ? card(p,i) : "").join("");
+  if (items) $(id + "Grid").innerHTML = items; else $(id).remove();
+});
+
+const menuBlock = (title, type) => {
+  const items = PROJECTS.map((p,i) => p.type === type ? `<button type="button" data-i="${i}">${esc(p.name)}</button>` : "").join("");
+  return items ? `<h4>${title}</h4>${items}` : "";
+};
+$("menu").innerHTML = menuBlock("Professional","pro") + menuBlock("Personal","personal");
+
+const PLATS = {
+  pc:["PC",'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'],
+  ps5:["PlayStation 5",'<path d="M8 3l3 5H5z"/><circle cx="17" cy="6" r="3"/><path d="M14 15l6 6M20 15l-6 6"/><rect x="3" y="15" width="6" height="6"/>'],
+  xbox:["Xbox Series X|S",'<circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/>'],
+  android:["Android",'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'],
+  ios:["iOS",'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'],
+  switch:["Switch 2",'<rect x="3" y="4" width="7" height="16" rx="3"/><rect x="14" y="4" width="7" height="16" rx="3"/><circle cx="6.5" cy="9" r="1"/><circle cx="17.5" cy="15" r="1"/>']
+};
+const embed = t => {
+  const v = String(t).match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (v) return "https://player.vimeo.com/video/" + v[1];
+  const y = String(t).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+  return "https://www.youtube-nocookie.com/embed/" + (y ? y[1] : t);
+};
+const dlg = $("dlg");
+function openProject(i){
+  const p = PROJECTS[i];
+  const head = `<h3 id="dtitle">${esc(p.name)}</h3>
+    <p class="meta">${esc(p.year)} · ${esc(p.role)}${p.platforms ? " · " + esc(p.platforms) : ""}</p>
+    ${p.release ? `<p class="rel">${esc(p.release)}</p>` : ""}
+    <p style="margin-top:.8rem">${esc(p.short)}</p>`;
+  dlg.innerHTML = `<button class="x" aria-label="Close">×</button>
+    ${p.trailer ? `<div class="vid vtop"><iframe src="${esc(embed(p.trailer))}" title="${esc(p.name)} trailer" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ""}
+    ${p.trailer ? "" : thumb(p)}<div class="dbody">${head}
+    ${p.contributions && p.contributions.length ? `<h4>Key Contributions</h4><ul class="res kc">${p.contributions.map(c => Array.isArray(c) ? `<li><b>${esc(c[0])}:</b> ${esc(c[1])}</li>` : `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+    ${p.awards ? `<h4>Awards &amp; Nominations</h4>${Array.isArray(p.awards) ? `<ul class="res">${p.awards.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(p.awards)}</p>`}` : ""}
+    ${p.scores ? `<h4>Scores</h4><div class="scores">${p.scores.map(([v,l]) => `<div class="sc${v.length>4?" t":""}"${l==="Steam"?" data-steam":""}><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>${p.scoresDate ? `<p class="rel">Metacritic scores as of ${esc(p.scoresDate)}.</p>` : ""}` : ""}
+    ${p.plats ? `<h4>Platforms</h4><div class="btns">${p.plats.map(k => `<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true">${PLATS[k][1]}</svg>${esc(PLATS[k][0])}</span>`).join("")}</div>` : ""}
+    ${p.site ? `<p style="margin-top:1.2rem"><a href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.siteLabel || "Official page on stormindgames.com")} ↗</a></p>` : ""}
+    <div class="tags">${p.tools.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    ${p.link ? `<p style="margin-top:1.2rem"><a href="${esc(p.link)}">View project</a></p>` : ""}</div>`;
+  dlg.showModal();
+  if (p.steamId) fetch(`https://store.steampowered.com/appreviews/${encodeURIComponent(p.steamId)}?json=1&language=all&purchase_type=all&num_per_page=0`)
+    .then(r => r.json()).then(d => {
+      const q = d && d.query_summary, el = dlg.querySelector("[data-steam] b");
+      if (el && q && q.total_reviews >= 10 && q.review_score_desc && !/user review/i.test(q.review_score_desc)) el.textContent = q.review_score_desc;
+    }).catch(() => {});
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-i]");
+  if (b) { if (document.activeElement) document.activeElement.blur(); openProject(+b.dataset.i); }
+});
+dlg.addEventListener("close", () => { dlg.innerHTML = ""; });
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".x")) dlg.close(); });
+(function(){
+ const cv=$("fx"),ctx=cv.getContext("2d");
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+ let W,H,d=1,cs,cols,rows,grid,open,closed,g,came,start,goal,path,phase,wait;
+ const key=n=>n[0]+","+n[1];
+ const h=n=>Math.abs(n[0]-goal[0])+Math.abs(n[1]-goal[1]);
+ function reset(){
+  grid=Array.from({length:rows},()=>Array.from({length:cols},()=>Math.random()<.22));
+  start=[1,Math.floor(rows*.4)];goal=[cols-2,Math.floor(rows*.2+Math.random()*rows*.4)];
+  grid[start[1]][start[0]]=grid[goal[1]][goal[0]]=false;
+  open=[start];closed=new Set();g=new Map([[key(start),0]]);came=new Map();path=null;phase=0;wait=0;
+ }
+ function size(){const r=cv.getBoundingClientRect();d=devicePixelRatio||1;W=cv.width=r.width*d;H=cv.height=r.height*d;
+  cs=40*d;cols=Math.ceil(W/cs);rows=Math.ceil(H/cs);reset();}
+ function step(){
+  if(!open.length){phase=2;return;}
+  open.sort((a,b)=>(g.get(key(a))+h(a))-(g.get(key(b))+h(b)));
+  const n=open.shift();closed.add(key(n));
+  if(n[0]===goal[0]&&n[1]===goal[1]){path=[n];let k=key(n);while(came.has(k)){const p=came.get(k);path.push(p);k=key(p);}phase=1;return;}
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const x=n[0]+dx,y=n[1]+dy;
+   if(x<0||y<0||x>=cols||y>=rows||grid[y][x])continue;
+   const k=x+","+y,ng=g.get(key(n))+1;
+   if(closed.has(k))continue;
+   if(!g.has(k)||ng<g.get(k)){g.set(k,ng);came.set(k,n);if(!open.some(o=>o[0]===x&&o[1]===y))open.push([x,y]);}
+  }
+ }
+ function cell(x,y,fill){ctx.fillStyle=fill;ctx.fillRect(x*cs+2*d,y*cs+2*d,cs-4*d,cs-4*d);}
+ function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(grid[y][x])cell(x,y,"rgba(237,237,240,.045)");
+  closed.forEach(k=>{const [x,y]=k.split(",");cell(+x,+y,"rgba(255,138,61,.07)");});
+  open.forEach(n=>cell(n[0],n[1],"rgba(255,176,102,.14)"));
+  if(path){ctx.strokeStyle="rgba(255,176,102,.6)";ctx.lineWidth=2.5*d;ctx.lineJoin="round";ctx.beginPath();
+   path.forEach((n,i)=>{const px=(n[0]+.5)*cs,py=(n[1]+.5)*cs;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();}
+  ctx.fillStyle="rgba(255,138,61,.9)";ctx.beginPath();ctx.arc((start[0]+.5)*cs,(start[1]+.5)*cs,6*d,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc((goal[0]+.5)*cs,(goal[1]+.5)*cs,6*d,0,7);ctx.fillStyle="rgba(255,176,102,.95)";ctx.fill();
+ }
+ size();addEventListener("resize",size);
+ function loop(){
+  if(phase===0){step();step();}else if(++wait>170)reset();
+  draw();requestAnimationFrame(loop);
+ }
+ if(still){let i=0;while(phase===0&&i++<5000)step();draw();}else loop();
+})();
+</script>
+</body>
+</html>
